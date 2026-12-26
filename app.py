@@ -101,6 +101,19 @@ Nur die Umformulierung, die Aufzählung und die exakten Zählungen rechnet die D
 """
 )
 
+# erklaerseite:einfach:start (erzeugt von tools/set_demo_explainer.py (Website-Repo) aus tools/content/explainers/market-split-erklaert.json, nicht von Hand ändern)
+with st.expander("💬 In einfachen Worten"):
+    st.markdown(
+        """
+Es sollen mehrere Zahlenreihen zugleich auf zwei Seiten aufgeteilt werden, und jede Zahl geht ganz an eine Seite. Jede Reihe allein ist leicht. Alle zusammen sind für die zwei gemessenen Löser schon bei wenigen Reihen schwer, weil die Näherung mit Bruchteilen fast nichts ausschließt.
+
+Die Umformulierung schreibt die Aufgabe als Abstandsfrage in einem Gitter: Eine reduzierte Basis liefert eine passende Verteilung mit beliebigen ganzen Zahlen und kurze Verschiebungen, die die Gleichungen nicht stören. Gesucht ist dann ein Gitterpunkt nahe der Mitte. Die Demo zeigt, wo das den Lösern hilft und wo auch die Aufzählung im Gitter an ihre Grenze kommt.
+
+[Ausführlich und verständlich erklärt, mit Fachteil](https://sebastianhanisch.net/market-split-erklaert.html)
+        """
+    )
+# erklaerseite:einfach:end
+
 u, ae, x0b, ae2, dfs_ok, dfs_unz, ae3, c_hand = _hand()
 with st.expander("So funktioniert die Umformulierung", expanded=True):
     st.markdown(
@@ -326,6 +339,24 @@ with st.expander("⚠️ Annahmen, Grenzen und bekannte Probleme"):
     )
 
 with st.expander("📐 Mathematische Formulierung"):
+    # erklaerseite:lesehilfe:start (erzeugt von tools/set_demo_explainer.py (Website-Repo) aus tools/content/explainers/market-split-erklaert.json, nicht von Hand ändern)
+    st.markdown(
+        r"""
+**Lesehilfe.** Gegeben sind eine Matrix A mit Einträgen 0 bis 99 und ein Zielvektor d. Gesucht ist ein Vektor x aus Nullen und Einsen mit A x = d, oder die Feststellung, dass es keinen gibt.
+
+| Symbol | Bedeutung |
+|---|---|
+| $A$, $d$ | m Gleichungen, n = 10 (m − 1) Variablen; rechte Seite d |
+| $x$ | Verteilung auf zwei Seiten: jeder Eintrag x_j ist 0 oder 1 |
+| $x_0$ | Sondierlösung: ganzzahlig mit A x₀ = d |
+| $z_k$ | Zeilen des Kerns: A z_k = 0 |
+| $N_1$, $N_2$ | Gewichte der Umformulierung, 2¹⁰ und 2²⁰ |
+| $\delta$ | LLL-Parameter, hier 99/100 |
+
+[Schritt für Schritt erklärt, mit Herleitung und Literatur](https://sebastianhanisch.net/market-split-erklaert.html#fachleute)
+        """
+    )
+    # erklaerseite:lesehilfe:end
     st.markdown(
         r"""
 **Gegeben:** $A \in \mathbb{Z}_{\ge 0}^{m \times n}$, $d \in \mathbb{Z}^m$ mit $n = 10(m-1)$. **Gesucht:** $x \in \{0,1\}^n$ mit $A x = d$ (Feststellung). Cornuéjols: $d_i = \lfloor \sum_j a_{ij} / 2 \rfloor$; geplant: $d = A x^*$.
